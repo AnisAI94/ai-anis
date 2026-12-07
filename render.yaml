@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: aianis-image-backend
+    runtime: node
+    plan: starter
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: OPENAI_IMAGE_MODEL
+        value: gpt-image-2.6-flare
+      - key: OPENAI_API_KEY
+        sync: false
