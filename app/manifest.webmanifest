@@ -3,12 +3,12 @@
   "short_name": "Ai.Anis",
   "description": "Studio kandungan AI untuk prompt gambar, prompt video, thumbnail dan storyboard.",
   "lang": "ms",
-  "start_url": "/",
-  "scope": "/",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#f7f3f8",
-  "theme_color": "#21182e",
+  "background_color": "#edf6f1",
+  "theme_color": "#103e30",
   "icons": [
-    { "src": "/logo.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+    { "src": "./logo.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
   ]
 }

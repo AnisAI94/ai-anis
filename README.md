@@ -46,3 +46,9 @@ Versi web mobile-first untuk digunakan melalui Chrome Android.
 5. Buka `http://localhost:3000`.
 
 Jangan kongsi fail `.env`.
+
+## Import pautan dan video AI
+
+- Pada tab video, tampal pautan awam TikTok, Shopee Malaysia, Threads atau YouTube. Studio mengisi medan berdasarkan metadata halaman dan, untuk TikTok dan YouTube, oEmbed. Tajuk hantaran mungkin berbeza daripada nama sebenar produk. Semak semua medan. Halaman yang memerlukan log masuk, menyekat akses automatik atau memaparkan butiran hanya selepas JavaScript berjalan mungkin memerlukan input manual.
+- Video AI menggunakan fal.ai Kling Video v3 Pro dan menyokong 10 atau 15 saat. Tetapkan pemboleh ubah rahsia `FAL_KEY` pada servis Render sedia ada untuk mengaktifkannya. Video dengan rujukan menggunakan gambar pertama dan komposisinya mengikut gambar sumber. Gunakan gambar potret untuk video menegak. Penggunaan tertakluk pada kredit, ketersediaan model dan had fal.ai. Simpan klip sebaik sahaja siap kerana pautan tugasan sah selama sejam.
+- Penjana imej menggunakan GPT Image 1.5 apabila tiada model ditetapkan atau apabila Render masih menetapkan nama model lama `gpt-image-2.6-flare`. Tetapan model lain dan `OPENAI_API_KEY` sedia ada terus digunakan. Imej dipotong di tengah untuk mendapatkan nisbah yang dipilih. Penggunaan Images API tertakluk pada akses model, pengesahan organisasi, kuota dan kredit OpenAI.
