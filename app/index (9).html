@@ -1,0 +1,1193 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#241a32">
+<meta name="description" content="Ai.Anis AI Content Studio untuk TikTok Affiliate">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<title>Ai.Anis — AI Content Studio</title>
+<style>
+:root{
+  --bg:#f6f1f8;
+  --ink:#241b2f;
+  --muted:#786c85;
+  --purple:#6e4b87;
+  --purple-dark:#54366b;
+  --pink:#edb8d6;
+  --pink-soft:#fdf0f7;
+  --line:#e8dceb;
+  --white:#ffffff;
+  --soft:#f3ebf7;
+  --danger-bg:#fbe9f0;
+  --danger:#9b2c59;
+  --ok-bg:#eaf7f0;
+  --ok:#1f7a4c;
+  --shadow:0 10px 30px rgba(45,25,62,.08);
+  --radius:20px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;border:0;transition:transform .12s ease,background .18s ease,border-color .18s ease,opacity .18s ease}
+button:active:not(:disabled){transform:scale(.98)}
+button:disabled{opacity:.55;cursor:not-allowed}
+
+.app{max-width:780px;margin:auto;padding:0 14px 96px}
+
+/* Header */
+.top{
+  background:radial-gradient(circle at top right,#8458a3 0%,#3a254d 55%,#21162e 100%);
+  color:#fff;
+  padding:22px 18px 20px;
+  border-radius:0 0 28px 28px;
+  margin:0 -14px 14px;
+  box-shadow:0 14px 36px rgba(36,26,50,.22);
+}
+.brand{display:flex;align-items:center;gap:13px}
+.logo{
+  width:54px;height:54px;border-radius:16px;
+  background:linear-gradient(135deg,#fff3fb,#f6d6ea);
+  color:#5d3768;
+  display:grid;place-content:center;text-align:center;
+  font-weight:900;line-height:1;
+  box-shadow:0 6px 16px rgba(0,0,0,.18);
+  flex-shrink:0;
+}
+.logo span:first-child{font-size:22px;letter-spacing:-.5px}
+.logo span:last-child{font-size:9px;letter-spacing:2.2px;margin-top:2px}
+.brand h1{font-size:22px;margin:0;letter-spacing:-.3px}
+.brand p{margin:2px 0 0;color:#e6d8ee;font-size:12.5px}
+.topline{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  margin-top:16px;padding-top:12px;
+  border-top:1px solid rgba(255,255,255,.14);
+  font-size:12px;color:#f1e3f5;
+}
+.pill{
+  background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.28);
+  border-radius:99px;padding:4px 11px;white-space:nowrap;font-weight:600;
+}
+
+/* Sticky Tabs */
+.tabs-wrap{
+  position:sticky;top:0;z-index:20;
+  background:rgba(246,241,248,.92);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  margin:0 -14px 12px;
+  padding:8px 14px;
+}
+.tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{
+  white-space:nowrap;border-radius:99px;padding:9px 15px;
+  background:var(--white);color:var(--muted);
+  border:1px solid var(--line);font-weight:650;font-size:13px;
+  box-shadow:0 2px 8px rgba(45,25,62,.04);
+}
+.tabs button.active{
+  background:var(--purple);color:#fff;border-color:var(--purple);
+  box-shadow:0 6px 16px rgba(110,75,135,.28);
+}
+
+/* Panels & Cards */
+.panel{display:none;animation:fadeUp .2s ease}
+.panel.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+.card{
+  background:var(--white);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:18px;
+  margin-bottom:14px;
+  box-shadow:var(--shadow);
+}
+h2{font-size:17.5px;margin:0 0 4px;letter-spacing:-.2px}
+h3{font-size:14px;margin:16px 0 8px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.card > h3:first-child{margin-top:0}
+.sub{font-size:12.5px;color:var(--muted);margin:0 0 14px}
+
+/* Form controls */
+.field{margin:12px 0}
+.field label{display:block;font-weight:700;font-size:12px;color:#4a3c59;margin-bottom:6px}
+.field input,.field select,.field textarea{
+  width:100%;border:1.5px solid var(--line);border-radius:12px;
+  padding:11px 12px;background:#fcfafd;color:var(--ink);outline:none;
+  transition:border-color .18s,box-shadow .18s,background .18s;
+}
+.field input:focus,.field select:focus,.field textarea:focus{
+  border-color:var(--purple);background:#fff;
+  box-shadow:0 0 0 3px rgba(110,75,135,.14);
+}
+.field textarea{min-height:88px;resize:vertical}
+.grid{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:520px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:650px){.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Buttons */
+.btn{
+  background:var(--purple);color:#fff;
+  padding:11px 15px;border-radius:12px;font-weight:700;font-size:13.5px;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+}
+.btn:hover:not(:disabled){background:var(--purple-dark)}
+.btn.alt{background:var(--soft);color:var(--purple)}
+.btn.alt:hover:not(:disabled){background:#e9dcf0}
+.btn.line{background:#fff;border:1.5px solid var(--line);color:var(--purple)}
+.btn.line:hover:not(:disabled){border-color:var(--purple);background:#faf6fc}
+.btn.danger{background:var(--danger-bg);color:var(--danger)}
+.btn.sm{padding:6px 10px;font-size:11.5px;border-radius:9px}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btnrow .btn{flex:1;min-width:130px}
+
+/* Upload Dropzone */
+.drop{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  border:1.5px dashed #cab6d6;background:#fbf8fd;
+  padding:18px 14px;border-radius:14px;text-align:center;
+  color:var(--purple);font-size:13px;font-weight:650;cursor:pointer;
+  transition:background .18s,border-color .18s;
+}
+.drop:hover{background:var(--pink-soft);border-color:var(--purple)}
+.drop small{font-weight:400;font-size:11.5px;color:var(--muted)}
+.drop input[type="file"]{display:none}
+
+/* Output boxes */
+.result{
+  white-space:pre-wrap;background:#faf7fc;
+  border:1.5px dashed #d8c7df;border-radius:14px;
+  padding:13px;font-size:13px;line-height:1.55;min-height:64px;
+  color:#2c2138;
+}
+.result:empty:before{content:'Hasil akan dipaparkan di sini…';color:#a99eae}
+.hint{font-size:11.5px;color:var(--muted);margin:8px 0 0}
+
+/* Chips */
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{
+  font-size:12px;background:#f5eff7;border:1px solid #e6d9eb;
+  color:#5d4170;border-radius:99px;padding:7px 12px;font-weight:500;
+}
+.chip:hover{border-color:var(--purple);background:#efe4f5}
+.chip.selected{background:var(--purple);color:#fff;border-color:var(--purple);font-weight:650}
+
+/* Stats & Previews */
+.stat{display:flex;gap:10px}
+.stat div{flex:1;background:#f8f3fa;border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.stat b{display:block;font-size:20px;color:var(--purple)}
+.stat small{color:var(--muted);font-size:11.5px}
+
+.previewgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:8px}
+@media(min-width:560px){.previewgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.previewgrid img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:11px;background:#eee;display:block;border:1px solid var(--line)}
+.refitem{position:relative;min-width:0}
+.refitem .ref-actions{display:flex;gap:4px;margin-top:5px}
+.refitem button{
+  flex:1;padding:6px 4px;border-radius:8px;
+  background:var(--danger-bg);color:var(--danger);font-size:11px;font-weight:700;
+}
+.refitem button.move{background:var(--soft);color:var(--purple)}
+.scene-badge{
+  position:absolute;top:6px;left:6px;
+  background:rgba(36,26,50,.82);color:#fff;
+  font-size:10px;font-weight:700;padding:2px 7px;border-radius:99px;
+}
+.refbar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:8px 0 4px}
+
+/* Thumbnail Canvas */
+.thumbcanvas{
+  width:100%;max-width:340px;margin:14px auto 0;
+  border-radius:16px;background:#eee;display:block;
+  box-shadow:0 12px 28px rgba(36,26,50,.15);
+}
+
+/* Saved Ideas & Collapsible Server Settings */
+.saved-item{
+  border:1px solid var(--line);border-radius:14px;
+  padding:10px 12px;margin-bottom:8px;background:#fcfafd;
+}
+.saved-item summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--ink)}
+.saved-item pre{
+  white-space:pre-wrap;font:12px/1.5 system-ui;
+  background:#fff;border:1px solid var(--line);
+  border-radius:10px;padding:10px;margin:10px 0 8px;
+}
+details.server-box summary{
+  cursor:pointer;list-style:none;display:flex;align-items:center;
+  justify-content:space-between;gap:8px;font-weight:700;font-size:13.5px;
+}
+details.server-box summary::-webkit-details-marker{display:none}
+.badge{
+  font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;
+  background:var(--soft);color:var(--purple);
+}
+.badge.ok{background:var(--ok-bg);color:var(--ok)}
+.badge.warn{background:var(--danger-bg);color:var(--danger)}
+
+.story-card{
+  background:#faf7fc;border:1px solid var(--line);
+  border-radius:12px;padding:10px 12px;margin-bottom:8px;font-size:13px;
+}
+.story-card b{color:var(--purple)}
+
+/* Toast */
+.toast{
+  position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);
+  background:#241a32;color:#fff;padding:10px 18px;border-radius:99px;
+  font-size:13px;font-weight:600;box-shadow:0 10px 26px rgba(0,0,0,.25);
+  opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:99;
+  max-width:90vw;text-align:center;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+.footer{text-align:center;color:#9587a0;font-size:11.5px;padding:16px 8px}
+</style>
+</head>
+<body>
+<div class="app">
+
+<header class="top">
+  <div class="brand">
+    <div class="logo"><span>Ai</span><span>ANIS</span></div>
+    <div>
+      <h1>Ai.Anis</h1>
+      <p>AI Content Studio · TikTok Affiliate</p>
+    </div>
+  </div>
+  <div class="topline">
+    <span>Idea jadi content. Content jadi jualan.</span>
+    <span class="pill">✨ Creator Edition</span>
+  </div>
+</header>
+
+<div class="tabs-wrap">
+  <nav class="tabs" id="tabs">
+    <button type="button" class="active" data-tab="image">🖼️ Prompt Gambar</button>
+    <button type="button" data-tab="video">🎬 Prompt Video</button>
+    <button type="button" data-tab="visual">🎨 Thumbnail</button>
+    <button type="button" data-tab="story">🧩 Storyboard</button>
+    <button type="button" data-tab="library">📚 Pustaka Preset</button>
+  </nav>
+</div>
+
+<!-- PANEL 1: PROMPT GAMBAR -->
+<section class="panel active" id="image">
+  <div class="card">
+    <h2>🖼️ Prompt Gambar AI</h2>
+    <p class="sub">Hasilkan prompt visual terperinci untuk gambar produk, model, atau gaya komersial.</p>
+
+    <div class="field">
+      <label for="imageProduct">Produk / subjek</label>
+      <input id="imageProduct" placeholder="Contoh: Ayu Blouse warna dusty pink">
+    </div>
+
+    <div class="grid three">
+      <div class="field">
+        <label for="imageType">Jenis gambar</label>
+        <select id="imageType">
+          <option>Fashion model product shot</option>
+          <option>Product close-up</option>
+          <option>Flatlay aesthetic</option>
+          <option>Studio commercial photography</option>
+          <option>UGC lifestyle scene</option>
+          <option>Thumbnail TikTok</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="imageModel">Model / penggaya produk</label>
+        <select id="imageModel">
+          <option>Perempuan Melayu dewasa memakai tudung bawal premium dan pakaian sopan</option>
+          <option>Perempuan Melayu dewasa memakai tudung shawl premium dan pakaian sopan</option>
+          <option>Perempuan Melayu dewasa tanpa tudung, gaya kemas dan sopan</option>
+          <option>Wanita Melayu matang memakai tudung bawal</option>
+          <option>Lelaki Melayu dewasa, penampilan kemas dan smart casual</option>
+          <option>Model wanita dewasa pelbagai rupa, berpakaian sopan</option>
+          <option>Tangan wanita sahaja, tanpa paparkan wajah</option>
+          <option>Tiada model — produk sahaja</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="ratio">Nisbah</label>
+        <select id="ratio">
+          <option>9:16</option>
+          <option>3:4</option>
+          <option>1:1</option>
+          <option>16:9</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Gambar rujukan (maksimum 12)</label>
+      <label class="drop">
+        <span>📷 Tekan untuk pilih gambar rujukan</span>
+        <small>Sokong muat naik berbilang gambar (JPG / PNG / WebP)</small>
+        <input id="imageRefs" type="file" accept="image/*" multiple>
+      </label>
+      <div class="refbar">
+        <small id="imageRefCount" class="hint" style="margin:0">0/12 gambar</small>
+        <button type="button" class="btn danger sm" id="clearImageRefs">Padam semua</button>
+      </div>
+      <div id="imageRefPreview" class="previewgrid"></div>
+    </div>
+
+    <div class="field">
+      <label for="imageNotes">Butiran tambahan / kekalkan rujukan</label>
+      <textarea id="imageNotes" placeholder="Contoh: Ikut 100% pakaian dalam gambar rujukan, jangan ubah warna, potongan, tudung atau bentuk produk. Latar premium."></textarea>
+    </div>
+
+    <div class="btnrow">
+      <button type="button" class="btn" id="makeImagePrompt">✨ Jana Prompt Gambar</button>
+      <button type="button" class="btn alt" id="refreshImagePrompt">↻ Variasi baru</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>
+      <span>Hasil Prompt Gambar</span>
+      <button type="button" class="btn line sm" data-copy="imageprompt">📋 Salin</button>
+    </h3>
+    <div id="imagePrompt" class="result"></div>
+    <div class="btnrow">
+      <button type="button" class="btn alt" id="sendToVisual">🎨 Guna untuk Thumbnail</button>
+      <button type="button" class="btn" id="generateImageAI">✨ Generate Gambar AI</button>
+    </div>
+    <div class="btnrow">
+      <button type="button" class="btn line" id="downloadGeneratedImage" disabled>⬇️ Muat turun gambar AI</button>
+    </div>
+    <p class="hint" id="imageGenStatus">Menyemak sambungan server AI…</p>
+    <div id="generatedImageWrap" style="display:none;margin-top:14px">
+      <img id="generatedImage" alt="Gambar AI yang dijana" style="width:100%;border-radius:14px;display:block;border:1px solid var(--line)">
+      <p class="hint">Imej AI berjaya dijana dan dihantar ke pratonton Thumbnail.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <details class="server-box" id="serverDetails">
+      <summary>
+        <span>🔌 Tetapan Server Penjana Gambar AI</span>
+        <span class="badge" id="serverBadge">Menyemak…</span>
+      </summary>
+      <p class="sub" style="margin-top:10px">Masukkan URL backend HTTPS jika Ai.Anis disambungkan ke server berasingan (contoh: Render/Railway). Alamat disimpan dalam peranti anda sahaja.</p>
+      <div class="field">
+        <label for="imageApiBase">URL server AI (HTTPS)</label>
+        <input id="imageApiBase" type="url" inputmode="url" placeholder="https://nama-app-anda.onrender.com">
+      </div>
+      <div class="btnrow">
+        <button type="button" class="btn alt" id="saveImageApiBase">💾 Simpan alamat</button>
+        <button type="button" class="btn line" id="checkImageServer">↻ Semak sambungan</button>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- PANEL 2: PROMPT VIDEO -->
+<section class="panel" id="video">
+  <div class="card">
+    <h2>🎬 Prompt + Skrip + Doodle Text</h2>
+    <p class="sub">Masukkan nama produk dan pilih durasi. Tekan Refresh untuk susunan idea baharu.</p>
+
+    <div class="field">
+      <label for="product">Nama produk</label>
+      <input id="product" placeholder="Contoh: Blouse Muslimah / Mini Dress">
+    </div>
+
+    <div class="field">
+      <label>Gambar rujukan video (maksimum 12)</label>
+      <label class="drop">
+        <span>📷 Tekan untuk pilih gambar produk / model</span>
+        <small>Sehingga 12 gambar rujukan</small>
+        <input id="videoRefs" type="file" accept="image/*" multiple>
+      </label>
+      <div class="refbar">
+        <small id="videoRefCount" class="hint" style="margin:0">0/12 gambar</small>
+        <button type="button" class="btn danger sm" id="clearVideoRefs">Padam semua</button>
+      </div>
+      <div id="videoRefPreview" class="previewgrid"></div>
+    </div>
+
+    <div class="grid">
+      <div class="field">
+        <label for="duration">Durasi video</label>
+        <select id="duration">
+          <option value="10">10 saat</option>
+          <option value="15" selected>15 saat</option>
+          <option value="20">20 saat</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="style">Gaya content</label>
+        <select id="style"></select>
+      </div>
+      <div class="field">
+        <label for="voice">Persona voice-over</label>
+        <select id="voice"></select>
+      </div>
+      <div class="field">
+        <label for="camera">Camera motion</label>
+        <select id="camera"></select>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="hook">USP / Hook pilihan</label>
+      <select id="hook"></select>
+    </div>
+
+    <div class="field">
+      <label for="notes">Nota tambahan (pilihan)</label>
+      <input id="notes" placeholder="Contoh: model bertudung, soft selling, 9:16">
+    </div>
+
+    <div class="btnrow">
+      <button type="button" class="btn" id="makeVideo">✨ Jana Prompt + Skrip</button>
+      <button type="button" class="btn alt" id="refreshVideo">↻ Refresh idea baru</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>
+      <span>Prompt Video</span>
+      <button type="button" class="btn line sm" data-copy="videoPrompt">📋 Salin</button>
+    </h3>
+    <div class="result" id="videoPrompt"></div>
+
+    <h3>
+      <span>Skrip Voice-Over</span>
+      <button type="button" class="btn line sm" data-copy="videoScript">📋 Salin</button>
+    </h3>
+    <div class="result" id="videoScript"></div>
+
+    <h3>
+      <span>Doodle Text / Overlay</span>
+      <button type="button" class="btn line sm" data-copy="doodle">📋 Salin</button>
+    </h3>
+    <div class="result" id="doodle"></div>
+
+    <div class="btnrow">
+      <button type="button" class="btn line" data-copy="allvideo">📋 Salin semua</button>
+      <button type="button" class="btn alt" id="saveVideo">💾 Simpan idea</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>
+      <span>Idea Tersimpan</span>
+      <button type="button" class="btn danger sm" id="clearSavedIdeas">Padam semua</button>
+    </h3>
+    <div id="savedIdeas" class="sub" style="margin:0">Belum ada idea disimpan.</div>
+  </div>
+</section>
+
+<!-- PANEL 3: THUMBNAIL -->
+<section class="panel" id="visual">
+  <div class="card">
+    <h2>🎨 Pembuat Thumbnail 9:16</h2>
+    <p class="sub">Muat naik gambar produk/model, ubah teks dan muat turun thumbnail PNG serta-merta.</p>
+
+    <label class="drop">
+      <span>📷 Pilih gambar latar thumbnail</span>
+      <small>Nisbah 9:16 akan dilaraskan secara automatik</small>
+      <input id="thumbFile" type="file" accept="image/*">
+    </label>
+
+    <div class="grid" style="margin-top:6px">
+      <div class="field">
+        <label for="thumbTitle">Headline thumbnail</label>
+        <input id="thumbTitle" value="WAJIB ADA DALAM WARDROBE!">
+      </div>
+      <div class="field">
+        <label for="thumbName">Nama produk / label</label>
+        <input id="thumbName" placeholder="Contoh: AYU BLOUSE">
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="thumbTheme">Tema warna teks & latar bawah</label>
+      <select id="thumbTheme">
+        <option value="plum">Plum Elegan (Ungu Gelap + Pink)</option>
+        <option value="rose">Soft Rose (Pink Feminin + Putih)</option>
+        <option value="minimal">Minimalist Hitam & Emas</option>
+      </select>
+    </div>
+
+    <div class="btnrow">
+      <button type="button" class="btn" id="makeThumb">🔄 Kemas kini</button>
+      <button type="button" class="btn alt" id="downloadThumb">⬇️ Muat turun PNG</button>
+      <button type="button" class="btn danger" id="resetThumb" style="flex:0 0 auto">Padam gambar</button>
+    </div>
+
+    <canvas id="thumbCanvas" class="thumbcanvas" width="720" height="1280"></canvas>
+    <p class="hint" style="text-align:center">Pratonton dikemas kini automatik semasa anda menaip.</p>
+  </div>
+</section>
+
+<!-- PANEL 4: STORYBOARD -->
+<section class="panel" id="story">
+  <div class="card">
+    <h2>🧩 Storyboard 12 Gambar</h2>
+    <p class="sub">Pilih maksimum 12 gambar. Anda boleh susun semula turutan atau padam mana-mana scene.</p>
+
+    <label class="drop">
+      <span>➕ Tambah sehingga 12 gambar storyboard</span>
+      <small>Susunan mengikut urutan pilihan anda</small>
+      <input id="storyFiles" type="file" accept="image/*" multiple>
+    </label>
+
+    <div class="stat" style="margin:14px 0">
+      <div><b id="storyCount">0/12</b><small>Gambar dipilih</small></div>
+      <div><b>9:16</b><small>Format video</small></div>
+    </div>
+
+    <div id="storyGrid" class="previewgrid"></div>
+
+    <div class="btnrow">
+      <button type="button" class="btn" id="generateStory">✨ Jana Teks Storyboard</button>
+      <button type="button" class="btn alt" id="downloadStory">⬇️ Muat turun PNG</button>
+    </div>
+    <div class="btnrow">
+      <button type="button" class="btn line" id="copyStory">📋 Salin teks storyboard</button>
+      <button type="button" class="btn danger" id="clearStory">🗑️ Kosongkan</button>
+    </div>
+
+    <div id="storyOutput" style="margin-top:14px"></div>
+  </div>
+</section>
+
+<!-- PANEL 5: PUSTAKA PRESET -->
+<section class="panel" id="library">
+  <div class="card">
+    <h2>🎙️ 20 Persona Voice-over</h2>
+    <p class="sub">Tekan mana-mana pilihan untuk terus gunakan dalam modul Prompt Video.</p>
+    <div id="voiceList" class="chips"></div>
+  </div>
+  <div class="card">
+    <h2>🎥 20 Camera Motion</h2>
+    <p class="sub">Tekan untuk pilih pergerakan kamera bagi video anda.</p>
+    <div id="cameraList" class="chips"></div>
+  </div>
+  <div class="card">
+    <h2>✨ 20 Gaya Content</h2>
+    <p class="sub">Tekan untuk pilih konsep gaya penyampaian.</p>
+    <div id="styleList" class="chips"></div>
+  </div>
+  <div class="card">
+    <h2>🔥 20 UGC · USP · HOOK</h2>
+    <p class="sub">Tekan untuk pilih hook pembuka yang menghentikan scroll.</p>
+    <div id="hookList" class="chips"></div>
+  </div>
+</section>
+
+<div class="footer">Ai.Anis · Studio Content Affiliate · Data disimpan pada peranti anda</div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const voices=[
+  'Wanita Melayu ceria & mesra','Wanita lembut dan sopan','Wanita Gen Z energetic','Wanita matang meyakinkan',
+  'Wanita premium dan classy','Wanita manja dan comel','Wanita yakin seperti host live','Wanita santai macam kawan',
+  'Lelaki matang dan tenang','Lelaki energetic','Lelaki suara deep premium','Lelaki mesra dan bersahaja',
+  'Ibu-ibu relatable','Kakak fashionista','Beauty influencer','Review jujur natural',
+  'Storyteller emosional','Soft-spoken aesthetic','Pengulas profesional','Suara ceria hard-sell terkawal'
+];
+const cameras=[
+  'Slow push-in','Fast push-in hook','Pull-out reveal','Pan kiri ke kanan',
+  'Pan kanan ke kiri','Tilt-up product reveal','Tilt-down detail shot','Orbit 180°',
+  'Orbit 360°','Dolly-in cinematic','Dolly-out cinematic','Tracking shot',
+  'Handheld UGC natural','Static tripod shot','Over-the-shoulder','Top-down flatlay',
+  'Low-angle hero shot','Whip pan transition','Rack focus foreground','Macro close-up'
+];
+const styles=[
+  'UGC review jujur','POV masalah harian','Soft selling premium','TikTok affiliate viral',
+  'Aesthetic Pinterest','Cute commercial photography','Luxury editorial','Unboxing experience',
+  'Get ready with me','Before & after','Storytelling emosi','Demo cara guna',
+  '3 sebab wajib ada','Problem-solution-CTA','OOTD fashion','Mini vlog lifestyle',
+  'Testimoni pelanggan','Live shopping style','Gen Z casual','Product showcase cinematic'
+];
+const hooks=[
+  'Hook masalah: “Selalu pening nak cari…?”','Hook solusi: “Akhirnya jumpa yang…”',
+  'Hook curiosity: “Patutlah ramai suka…”','Hook value: “Nampak simple, tapi…”',
+  'Hook urgency lembut: “Kalau tengah cari…”','Hook relatable: “Siapa selalu alami benda ni?”',
+  'Hook transformasi: “Terus nampak lebih…”','Hook comfort: “Pakai lama pun rasa…”',
+  'Hook confidence: “Nak nampak kemas tanpa…”','Hook quality: “Detail dia yang buat…”',
+  'Hook budget: “Tak sangka harga macam ni…”','Hook versatility: “Satu item, macam-macam gaya…”',
+  'Hook convenience: “Tak perlu susah-susah…”','Hook comparison: “Bezanya memang terasa…”',
+  'Hook social proof: “Ramai repeat sebab…”','Hook honest review: “Saya suka sebab…”',
+  'Hook wardrobe: “Ini item wajib ada…”','Hook gifting: “Idea hadiah yang…”',
+  'Hook detail: “Tengok bahagian ni…”','Hook CTA: “Kalau berkenan, tengok bakul kuning.”'
+];
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+
+function drawRoundRect(ctx,x,y,w,h,r){
+  if(ctx.roundRect){ctx.beginPath();ctx.roundRect(x,y,w,h,r);return}
+  const rad=Math.min(r,w/2,h/2);
+  ctx.beginPath();
+  ctx.moveTo(x+rad,y);
+  ctx.arcTo(x+w,y,x+w,y+h,rad);
+  ctx.arcTo(x+w,y+h,x,y+h,rad);
+  ctx.arcTo(x,y+h,x,y,rad);
+  ctx.arcTo(x,y,x+w,y,rad);
+  ctx.closePath();
+}
+
+let toastTimer;
+function showToast(msg){
+  const t=$('toast');
+  t.textContent=msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>t.classList.remove('show'),2400);
+}
+
+/* Populate dropdowns */
+const fill=(id,arr)=>$(id).innerHTML=arr.map((v,i)=>`<option value="${i}">${i+1}. ${esc(v)}</option>`).join('');
+fill('voice',voices);fill('camera',cameras);fill('style',styles);fill('hook',hooks);
+
+/* Populate clickable library chips & sync with dropdowns */
+const libraryConfig=[
+  ['voiceList','voice',voices,'Voice-over'],
+  ['cameraList','camera',cameras,'Camera motion'],
+  ['styleList','style',styles,'Gaya content'],
+  ['hookList','hook',hooks,'Hook']
+];
+function syncLibraryChips(){
+  libraryConfig.forEach(([listId,selectId])=>{
+    const val=$(selectId).value;
+    $(listId).querySelectorAll('.chip').forEach(ch=>ch.classList.toggle('selected',ch.dataset.index===val));
+  });
+}
+libraryConfig.forEach(([listId,selectId,arr,label])=>{
+  $(listId).innerHTML=arr.map((v,i)=>`<button type="button" class="chip" data-select="${selectId}" data-index="${i}">${String(i+1).padStart(2,'0')} · ${esc(v)}</button>`).join('');
+  $(selectId).addEventListener('change',syncLibraryChips);
+  $(listId).addEventListener('click',e=>{
+    const ch=e.target.closest('.chip');
+    if(!ch)return;
+    $(selectId).value=ch.dataset.index;
+    syncLibraryChips();
+    showToast(`${label} dipilih untuk Prompt Video ✓`);
+  });
+});
+syncLibraryChips();
+
+/* Tabs */
+function openTab(tabName){
+  document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('active',x.dataset.tab===tabName));
+  document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===tabName));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>openTab(b.dataset.tab));
+
+/* Multi-image reference uploads */
+const referenceFiles={video:[],image:[]};
+function bindReferenceUpload(inputId,kind,previewId,countId,clearId){
+  const input=$(inputId),preview=$(previewId),count=$(countId);
+  function render(){
+    count.textContent=`${referenceFiles[kind].length}/12 gambar`;
+    preview.innerHTML=referenceFiles[kind].map((item,i)=>`
+      <div class="refitem">
+        <span class="scene-badge">#${i+1}</span>
+        <img src="${item.url}" alt="Rujukan ${i+1}">
+        <div class="ref-actions">
+          <button type="button" data-remove-ref="${kind}" data-index="${i}">✕ Padam</button>
+        </div>
+      </div>`).join('');
+  }
+  input.addEventListener('change',e=>{
+    const incoming=[...e.target.files].filter(f=>f.type.startsWith('image/'));
+    const room=12-referenceFiles[kind].length;
+    incoming.slice(0,room).forEach(file=>referenceFiles[kind].push({file,url:URL.createObjectURL(file)}));
+    if(incoming.length>room)showToast('Maksimum 12 gambar rujukan sahaja.');
+    else if(incoming.length)showToast(`${incoming.length} gambar rujukan ditambah ✓`);
+    render();input.value='';
+  });
+  $(clearId).onclick=()=>{
+    if(!referenceFiles[kind].length)return;
+    referenceFiles[kind].forEach(x=>URL.revokeObjectURL(x.url));
+    referenceFiles[kind]=[];render();input.value='';
+    showToast('Semua gambar rujukan dipadam.');
+  };
+  preview.addEventListener('click',e=>{
+    const b=e.target.closest('[data-remove-ref]');
+    if(!b)return;
+    const arr=referenceFiles[b.dataset.removeRef],i=+b.dataset.index;
+    URL.revokeObjectURL(arr[i].url);
+    arr.splice(i,1);render();
+  });
+  render();
+}
+bindReferenceUpload('videoRefs','video','videoRefPreview','videoRefCount','clearVideoRefs');
+bindReferenceUpload('imageRefs','image','imageRefPreview','imageRefCount','clearImageRefs');
+
+/* VIDEO GENERATOR */
+let lastVideo='',videoIdeaIndex=0;
+const product=()=>$('product').value.trim()||'produk pilihan';
+const scriptSets=[
+  p=>[`“Pernah tak susah nak cari pilihan yang nampak cantik tetapi masih praktikal?”`,`“Saya jumpa ${p} ni dan terus tertarik dengan rupanya.”`,`“Perhatikan detail dan cara ia boleh digunakan atau digayakan.”`,`“Kalau rasa sesuai, boleh semak di bakul kuning.”`],
+  p=>[`“Okay, saya nak tunjuk satu pilihan menarik!”`,`“Ini ${p} yang boleh jadi pilihan untuk kegunaan atau gaya harian.”`,`“Saya suka bila sesuatu produk nampak kemas dan mudah dipadankan.”`,`“Nak tengok lebih lanjut? Tekan bakul kuning.”`],
+  p=>[`“Siapa suka benda yang simple tapi nampak menarik?”`,`“Cuba tengok ${p} ni dari dekat.”`,`“Detail, kemasan dan penampilannya memang patut diberi perhatian.”`,`“Kalau berkenan, semak pilihan yang tersedia di bakul kuning.”`],
+  p=>[`“Kadang-kadang satu pilihan yang tepat dah cukup.”`,`“Saya tertarik dengan ${p} sebab penampilannya yang kemas.”`,`“Tunjukkan close-up, kemudian lihat keseluruhan gaya atau fungsinya.”`,`“Klik bakul kuning kalau nak tengok sendiri.”`],
+  p=>[`“Sebelum buat keputusan, tengok yang ini dulu.”`,`“${p} ini boleh dipertimbangkan kalau anda cari pilihan yang praktikal.”`,`“Lihat sendiri tekstur, bentuk dan detail yang ditonjolkan.”`,`“Semak di bakul kuning untuk maklumat lanjut.”`],
+  p=>[`“Eh, cantik juga pilihan macam ni!”`,`“Ini ${p} yang mudah dijadikan pilihan untuk rutin harian.”`,`“Tunjukkan bagaimana ia nampak dari beberapa sudut.”`,`“Kalau kena dengan citarasa, boleh dapatkan di bakul kuning.”`]
+];
+const promptAngles=[
+  'Mulakan dengan hero shot yang terus memperlihatkan produk, kemudian bergerak ke close-up detail dan akhir sekali paparan penuh.',
+  'Buka video dengan situasi harian yang relatable, perkenalkan produk sebagai pilihan, kemudian tunjukkan detail secara dekat.',
+  'Gunakan pendekatan unboxing/reveal: paparkan produk secara berperingkat, fokus pada kemasan, kemudian tunjukkan hasil akhir.',
+  'Mulakan dengan shot dari sudut sisi, buat gerakan kamera perlahan ke hadapan, kemudian paparkan produk dalam penggunaan sebenar.',
+  'Bina video seperti review UGC spontan: reaksi pertama, pemeriksaan detail, demonstrasi ringkas dan CTA lembut.',
+  'Mulakan dengan visual paling menarik sebagai pattern interrupt, selitkan tiga close-up berbeza dan tutup dengan product hero shot.'
+];
+const doodleSets=[
+  ['✨ WAJIB TENGOK!','♡ Simple, kemas & menarik','✦ Detail yang memikat','🛍️ CHECK BAKUL KUNING'],
+  ['💗 Pilihan yang cantik','✨ Tengok dari dekat!','🌸 Mudah digayakan','🛒 Klik untuk lihat'],
+  ['👀 ZOOM IN DETAIL','✧ Nampak lebih kemas','♡ Sesuai untuk harian','💛 Ada di bakul kuning'],
+  ['NEW FIND! ✨','♡ Ini yang menarik perhatian','✦ Detail pilihan','🛍️ SEMAK SEKARANG'],
+  ['🌷 Simple look, lovely feel','✨ Perincian yang menyerlah','♡ Pilihan gaya harian','🛒 Lihat di bakul kuning'],
+  ['💫 Cantik dari setiap sudut','✦ Close-up material / kemasan','♡ Gaya mudah, nampak kemas','🛍️ Jom tengok pilihan']
+];
+
+function generateVideo(){
+  const p=product(),d=+$('duration').value,st=styles[+$('style').value],vo=voices[+$('voice').value],cam=cameras[+$('camera').value],hk=hooks[+$('hook').value],note=$('notes').value.trim();
+  const idx=videoIdeaIndex%promptAngles.length;
+  const timing=d===10?'0–2s hook, 2–7s tunjuk produk dan detail, 7–10s CTA':d===15?'0–3s hook, 3–10s demonstrasi dan USP, 10–15s CTA':'0–4s hook, 4–14s pengenalan serta demonstrasi, 14–20s penutup dan CTA';
+  const prompt=`HASILKAN VIDEO TIKTOK AFFILIATE ${d} SAAT | FORMAT 9:16\nProduk: ${p}.\nKONSEP & GAYA: ${st}.\nHOOK UTAMA: ${hk}. Mulakan dengan ayat/visual yang menghentikan scroll.\nARAHAN VISUAL: ${promptAngles[idx]} ${cam}. Pastikan setiap shot berbeza tetapi kesinambungan visual konsisten. ${timing}.\nPERSEMBAHAN: UGC natural, ekspresi dan pergerakan realistik, pencahayaan lembut premium, fokus jelas pada produk.\nVOICE OVER: ${vo}. Gunakan Bahasa Melayu santai, sebutan jelas dan tempo sesuai durasi.${note?`\nNOTA KHAS: ${note}.`:''}\n${referenceFiles.video.length?`RUJUKAN WAJIB: Gunakan ${referenceFiles.video.length} gambar yang dimuat naik sebagai rujukan visual. Kekalkan rupa, warna, corak, material, potongan, saiz dan butiran produk/model 100% seperti gambar. Jangan tukar pakaian, wajah, tudung atau latar yang perlu dikekalkan.`:'KEKONSISTENAN: Jangan ubah reka bentuk, warna, corak, material atau proporsi produk.'}\nHasil akhir mesti kelihatan seperti video affiliate sebenar, bukan storyboard atau paparan teks arahan.`;
+  const script=scriptSets[idx](p).join('\n');
+  const doodle=doodleSets[idx].map((v,i)=>`${['0–2s','2–5s','5–8s','akhir'][i]}  ${v}`).join('\n');
+  $('videoPrompt').textContent=prompt;
+  $('videoScript').textContent=script;
+  $('doodle').textContent=doodle;
+  lastVideo=`[PROMPT VIDEO]\n${prompt}\n\n[SKRIP VOICE-OVER]\n${script}\n\n[DOODLE TEXT]\n${doodle}`;
+}
+$('makeVideo').onclick=()=>{generateVideo();showToast('Prompt & skrip video dijana ✓')};
+$('refreshVideo').onclick=()=>{
+  videoIdeaIndex++;
+  $('hook').value=(+$('hook').value+1)%hooks.length;
+  $('style').value=(+$('style').value+1)%styles.length;
+  $('camera').value=(+$('camera').value+1)%cameras.length;
+  $('voice').value=(+$('voice').value+1)%voices.length;
+  syncLibraryChips();
+  generateVideo();
+  showToast('Idea video baharu dijana ↻');
+};
+
+/* Saved Ideas */
+function getSaved(){try{return JSON.parse(localStorage.getItem('anisIdeas')||'[]')}catch(_){return[]}}
+function setSaved(a){localStorage.setItem('anisIdeas',JSON.stringify(a))}
+function renderSaved(){
+  const a=getSaved();
+  if(!a.length){$('savedIdeas').innerHTML='Belum ada idea disimpan.';return}
+  $('savedIdeas').innerHTML=a.map((x,i)=>`
+    <details class="saved-item">
+      <summary>${esc(x.name)} · Idea ${i+1}${x.date?` <small style="color:var(--muted);font-weight:400">(${esc(x.date)})</small>`:''}</summary>
+      <pre>${esc(x.text)}</pre>
+      <div class="btnrow" style="margin-top:6px">
+        <button type="button" class="btn line sm" data-copy-saved="${i}">📋 Salin</button>
+        <button type="button" class="btn danger sm" data-del-saved="${i}">🗑️ Padam</button>
+      </div>
+    </details>`).join('');
+}
+$('saveVideo').onclick=()=>{
+  if(!lastVideo)generateVideo();
+  const a=getSaved();
+  const now=new Date().toLocaleTimeString('ms-MY',{hour:'2-digit',minute:'2-digit'});
+  a.unshift({name:product(),text:lastVideo,date:now});
+  setSaved(a.slice(0,12));
+  renderSaved();
+  showToast('Idea disimpan dalam peranti ✓');
+};
+$('clearSavedIdeas').onclick=()=>{
+  if(!getSaved().length)return;
+  setSaved([]);renderSaved();showToast('Semua idea tersimpan dipadam.');
+};
+$('savedIdeas').addEventListener('click',async e=>{
+  const cp=e.target.closest('[data-copy-saved]');
+  if(cp){
+    const a=getSaved(),item=a[+cp.dataset.copySaved];
+    if(item && await copyText(item.text))showToast('Idea tersimpan disalin ✓');
+    return;
+  }
+  const dl=e.target.closest('[data-del-saved]');
+  if(dl){
+    const a=getSaved();a.splice(+dl.dataset.delSaved,1);
+    setSaved(a);renderSaved();showToast('Idea dipadam.');
+  }
+});
+renderSaved();
+
+/* IMAGE PROMPT GENERATOR */
+let imagePromptIndex=0;
+function genImage(next=false){
+  if(next)imagePromptIndex++;
+  const p=$('imageProduct').value.trim()||product();
+  const type=$('imageType').value,ratio=$('ratio').value,notes=$('imageNotes').value.trim(),model=$('imageModel').value;
+  const modelLine=model==='Tiada model — produk sahaja'
+    ?'Paparkan produk sahaja tanpa manusia.'
+    :`Model/penggayanya ialah ${model}; pastikan model dewasa, pose semula jadi dan produk dipakai/dipamerkan dengan jelas.`;
+  const refLine=referenceFiles.image.length
+    ?`Gunakan ${referenceFiles.image.length} gambar rujukan yang dimuat naik sebagai rujukan utama. Kekalkan 100% reka bentuk, warna, corak, material, tekstur, potongan, aksesori dan proporsi produk; jangan reka semula atau ubah produk.`
+    :'Jika ada gambar rujukan, ikut ciri asal produk dengan tepat.';
+  const extra=notes||'Kekalkan semua ciri produk tepat seperti rujukan.';
+  const templates=[
+    `Hasilkan imej ${type} untuk ${p}. ${modelLine} Komposisi ${ratio}, ultra-detailed, premium commercial photography, pencahayaan semula jadi lembut, warna harmoni, latar bersih dan estetik. Fokus utama jelas pada produk. ${refLine} ${extra} Tiada watermark, tiada teks rawak.`,
+    `Fotografi komersial premium ${type}, subjek ${p}, nisbah ${ratio}. ${modelLine} Close-up yang bersih, tekstur jelas, warna tepat, bayang lembut, suasana feminin dan moden. ${refLine} ${extra} Hasil berkualiti tinggi tanpa teks rawak.`,
+    `Editorial lifestyle ${type} memaparkan ${p} dalam bingkai ${ratio}. ${modelLine} Pencahayaan tingkap semula jadi (soft golden daylight), depth of field halus, latar minimalis mewah supaya produk menyerlah. ${refLine} ${extra} Kualiti fotografi 8K realistik.`,
+    `Imej katalog e-dagang dan TikTok Affiliate (${type}) bagi ${p}, format ${ratio}. ${modelLine} Sudut kamera eye-level yang meyakinkan, warna tepat seperti produk asal, kemasan kain/permukaan sangat jelas. ${refLine} ${extra} Bersih tanpa watermark.`,
+    `Visual UGC estetik gaya Pinterest (${type}) untuk ${p}, nisbah ${ratio}. ${modelLine} Suasana hangat, natural dan relatable tetapi kekal kemas serta profesional. Fokus tajam pada butiran utama produk. ${refLine} ${extra}`,
+    `Studio hero shot (${type}) menonjolkan ${p} dalam komposisi ${ratio}. ${modelLine} Pencahayaan studio diffused lembut, kontras seimbang, latar tona pastel neutral yang elegan. ${refLine} ${extra} Tiada teks atau logo tambahan.`
+  ];
+  $('imagePrompt').textContent=templates[imagePromptIndex%templates.length];
+}
+$('makeImagePrompt').onclick=()=>{genImage(false);showToast('Prompt gambar dijana ✓')};
+$('refreshImagePrompt').onclick=()=>{genImage(true);showToast('Variasi prompt gambar baharu ↻')};
+
+/* AI IMAGE SERVER CONNECTION */
+let generatedImageUrl='';
+const apiInput=$('imageApiBase');
+apiInput.value=localStorage.getItem('anisImageApiBase')||'';
+function savedApiBase(){return (localStorage.getItem('anisImageApiBase')||'').trim().replace(/\/+$/,'')}
+function imageApiBase(){return savedApiBase()||window.location.origin}
+
+$('saveImageApiBase').onclick=()=>{
+  const value=apiInput.value.trim().replace(/\/+$/,'');
+  if(value && !/^https:\/\//i.test(value)){
+    $('imageGenStatus').textContent='URL server mestilah bermula dengan https:// supaya selamat digunakan.';
+    showToast('URL mesti bermula dengan https://');
+    return;
+  }
+  localStorage.setItem('anisImageApiBase',value);
+  showToast('Alamat server disimpan ✓');
+  checkImageServer();
+};
+
+async function checkImageServer(){
+  const status=$('imageGenStatus'),check=$('checkImageServer'),badge=$('serverBadge');
+  if(check){check.disabled=true;check.textContent='⏳ Menyemak…'}
+  badge.className='badge';badge.textContent='Menyemak…';
+  try{
+    if(location.protocol==='file:'||location.origin==='null'){
+      throw new Error('Fail dibuka secara tempatan. Buka melalui URL HTTPS.');
+    }
+    const base=imageApiBase();
+    const response=await fetch(base+'/api/health',{cache:'no-store'});
+    if(!response.ok){
+      if(!savedApiBase()){
+        badge.className='badge warn';badge.textContent='Mod Prompt Sahaja';
+        status.textContent='Mod Prompt aktif ✓ Untuk jana imej AI secara terus, masukkan URL backend HTTPS di bahagian Tetapan Server di bawah.';
+        return false;
+      }
+      throw new Error('Server memberi respons HTTP '+response.status+'.');
+    }
+    const health=await response.json();
+    if(!health.ok)throw new Error('Backend Ai.Anis belum bersedia.');
+    if(!health.imageGenerationConfigured){
+      badge.className='badge warn';badge.textContent='API Key Tiada';
+      status.textContent='Backend dijumpai, tetapi API key belum ditetapkan pada server hosting.';
+      return false;
+    }
+    badge.className='badge ok';badge.textContent='Aktif ✓';
+    status.textContent='Sambungan AI aktif ✓ Model: '+(health.model||'GPT Image')+'. Anda boleh tekan Generate Gambar AI.';
+    return true;
+  }catch(err){
+    badge.className='badge warn';badge.textContent='Belum Bersambung';
+    status.textContent='Belum bersambung ke penjana imej: '+err.message;
+    return false;
+  }finally{
+    if(check){check.disabled=false;check.textContent='↻ Semak sambungan'}
+  }
+}
+$('checkImageServer').onclick=checkImageServer;
+checkImageServer();
+
+$('generateImageAI').onclick=async()=>{
+  const status=$('imageGenStatus'),btn=$('generateImageAI');
+  if(!$('imagePrompt').textContent.trim())genImage(false);
+  const finalPrompt=$('imagePrompt').textContent.trim();
+  if(!finalPrompt){showToast('Sila jana prompt gambar dahulu.');return}
+  btn.disabled=true;btn.textContent='⏳ Sedang menjana…';
+  status.textContent='Menyemak sambungan dan menjana imej AI. Proses mungkin mengambil masa 1–3 minit…';
+  try{
+    const base=imageApiBase();
+    const healthResponse=await fetch(base+'/api/health',{cache:'no-store'});
+    if(!healthResponse.ok)throw new Error('Server AI tidak dijumpai. Sila tetapkan URL backend HTTPS di Tetapan Server.');
+    const health=await healthResponse.json();
+    if(!health.imageGenerationConfigured)throw new Error('API key belum dipasang pada backend.');
+    const fd=new FormData();
+    fd.append('prompt',finalPrompt);
+    fd.append('ratio',$('ratio').value);
+    referenceFiles.image.slice(0,12).forEach(item=>fd.append('references',item.file,item.file.name));
+    const controller=new AbortController();
+    const timeout=setTimeout(()=>controller.abort(),260000);
+    let response;
+    try{response=await fetch(base+'/api/generate-image',{method:'POST',body:fd,signal:controller.signal})}
+    finally{clearTimeout(timeout)}
+    const raw=await response.text();
+    let data={};
+    try{data=raw?JSON.parse(raw):{}}catch(_){throw new Error('Respons server tidak sah.')}
+    if(!response.ok)throw new Error(data.error||('Server gagal (HTTP '+response.status+').'));
+    if(!data.image)throw new Error('Imej tidak diterima daripada server.');
+    generatedImageUrl=data.image;
+    $('generatedImage').src=generatedImageUrl;
+    $('generatedImageWrap').style.display='block';
+    $('downloadGeneratedImage').disabled=false;
+    status.textContent='Siap! Gambar AI berjaya dijana ('+(data.size||$('ratio').value)+').';
+    showToast('Gambar AI berjaya dijana ✓');
+    const thumb=new Image();
+    thumb.crossOrigin='anonymous';
+    thumb.onload=()=>{thumbImg=thumb;drawThumb()};
+    thumb.src=generatedImageUrl;
+  }catch(err){
+    const msg=err.name==='AbortError'?'Masa menunggu tamat. Cuba ringkaskan prompt atau kurangkan gambar rujukan.':err.message;
+    status.textContent='Tidak berjaya: '+msg;
+    showToast('Gagal menjana gambar AI');
+  }finally{
+    btn.disabled=false;btn.textContent='✨ Generate Gambar AI';
+  }
+};
+$('downloadGeneratedImage').onclick=()=>{
+  if(!generatedImageUrl)return;
+  const a=document.createElement('a');
+  a.href=generatedImageUrl;a.download='AiAnis-Gambar-AI.png';a.click();
+  showToast('Memuat turun gambar AI…');
+};
+$('sendToVisual').onclick=()=>{
+  const prod=$('imageProduct').value.trim();
+  if(prod){
+    $('thumbName').value=prod.toUpperCase();
+    if(!$('thumbTitle').value.trim()||$('thumbTitle').value==='WAJIB ADA DALAM WARDROBE!'){
+      $('thumbTitle').value='CANTIK & WAJIB ADA!';
+    }
+  }
+  drawThumb();
+  openTab('visual');
+  showToast('Dihantar ke pembuat Thumbnail ✓');
+};
+
+/* THUMBNAIL MAKER */
+let thumbImg=null;
+$('thumbFile').onchange=e=>{
+  const f=e.target.files[0];if(!f)return;
+  const url=URL.createObjectURL(f);
+  const im=new Image();
+  im.onload=()=>{thumbImg=im;drawThumb();URL.revokeObjectURL(url);showToast('Gambar thumbnail dimuat naik ✓')};
+  im.src=url;e.target.value='';
+};
+$('resetThumb').onclick=()=>{thumbImg=null;drawThumb();showToast('Gambar thumbnail dikosongkan.')};
+
+function drawThumb(){
+  const c=$('thumbCanvas'),x=c.getContext('2d'),w=c.width,h=c.height;
+  const theme=$('thumbTheme').value;
+  x.clearRect(0,0,w,h);
+
+  if(thumbImg){
+    const s=Math.max(w/thumbImg.width,h/thumbImg.height);
+    const dw=thumbImg.width*s,dh=thumbImg.height*s;
+    x.drawImage(thumbImg,(w-dw)/2,(h-dh)/2,dw,dh);
+  }else{
+    const g=x.createLinearGradient(0,0,w,h);
+    if(theme==='rose'){g.addColorStop(0,'#fce4f0');g.addColorStop(1,'#c78bb1')}
+    else if(theme==='minimal'){g.addColorStop(0,'#3b3b42');g.addColorStop(1,'#141418')}
+    else{g.addColorStop(0,'#f6d5e8');g.addColorStop(1,'#583a70')}
+    x.fillStyle=g;x.fillRect(0,0,w,h);
+  }
+
+  /* Smooth bottom gradient overlay */
+  const ov=x.createLinearGradient(0,h*0.52,0,h);
+  if(theme==='rose'){
+    ov.addColorStop(0,'rgba(90,34,68,0)');
+    ov.addColorStop(0.5,'rgba(90,34,68,0.72)');
+    ov.addColorStop(1,'rgba(62,20,46,0.94)');
+  }else if(theme==='minimal'){
+    ov.addColorStop(0,'rgba(12,12,15,0)');
+    ov.addColorStop(0.5,'rgba(12,12,15,0.75)');
+    ov.addColorStop(1,'rgba(12,12,15,0.95)');
+  }else{
+    ov.addColorStop(0,'rgba(36,23,47,0)');
+    ov.addColorStop(0.5,'rgba(36,23,47,0.75)');
+    ov.addColorStop(1,'rgba(30,18,41,0.95)');
+  }
+  x.fillStyle=ov;x.fillRect(0,h*0.52,w,h*0.48);
+
+  /* Headline */
+  x.textAlign='center';
+  x.fillStyle='#ffffff';
+  x.shadowColor='rgba(0,0,0,.35)';x.shadowBlur=12;
+  x.font='800 54px system-ui,-apple-system,sans-serif';
+  wrapText(x,($('thumbTitle').value||'TENGOK NI!').trim(),w/2,h*0.77,w-84,66);
+  x.shadowBlur=0;
+
+  /* Pill label for product name */
+  const label=($('thumbName').value||'AI.ANIS STUDIO').trim().toUpperCase().slice(0,32);
+  x.font='700 26px system-ui,-apple-system,sans-serif';
+  const tw=x.measureText(label).width+46,px=(w-tw)/2,py=h*0.905,ph=52,pr=26;
+  x.fillStyle=theme==='minimal'?'#e7c36a':'#ffd6ec';
+  drawRoundRect(x,px,py,tw,ph,pr);x.fill();
+  x.fillStyle=theme==='minimal'?'#1a1710':'#391f48';
+  x.fillText(label,w/2,py+35);
+}
+function wrapText(ctx,text,cx,y,maxWidth,lineHeight){
+  const words=text.split(/\s+/);let line='',yy=y,lines=[];
+  for(let n=0;n<words.length;n++){
+    const test=line?(line+' '+words[n]):words[n];
+    if(ctx.measureText(test).width>maxWidth && line){lines.push(line);line=words[n]}
+    else line=test;
+  }
+  if(line)lines.push(line);
+  lines.slice(0,3).forEach((l,i)=>ctx.fillText(l,cx,yy+i*lineHeight));
+}
+['thumbTitle','thumbName','thumbTheme'].forEach(id=>$(id).addEventListener('input',drawThumb));
+$('makeThumb').onclick=()=>{drawThumb();showToast('Thumbnail dikemas kini ✓')};
+$('downloadThumb').onclick=()=>{
+  drawThumb();
+  const a=document.createElement('a');
+  a.download='AiAnis-Thumbnail.png';
+  a.href=$('thumbCanvas').toDataURL('image/png');
+  a.click();
+  showToast('Thumbnail PNG dimuat turun ✓');
+};
+drawThumb();
+
+/* STORYBOARD */
+let storyUrls=[],lastStoryText='';
+const storyBeats=[
+  'HOOK — visual paling menarik','PENGENALAN — perkenalkan produk','CLOSE-UP — tunjuk detail',
+  'USP 1 — tonjolkan kelebihan','USP 2 — tunjuk fungsi / material','DEMO — cara guna atau gayakan',
+  'LIFESTYLE — situasi harian','DETAIL — kemasan produk','PROOF — tunjuk ciri utama',
+  'DESIRE — hasil / gaya akhir','CTA — ajak semak bakul kuning','ENDING — penutup'
+];
+$('storyFiles').onchange=e=>{
+  const incoming=[...e.target.files].filter(f=>f.type.startsWith('image/'));
+  const room=12-storyUrls.length;
+  incoming.slice(0,room).forEach(f=>storyUrls.push(URL.createObjectURL(f)));
+  if(incoming.length>room)showToast('Maksimum 12 gambar storyboard sahaja.');
+  else if(incoming.length)showToast(`${incoming.length} gambar storyboard ditambah ✓`);
+  renderStory();e.target.value='';
+};
+function renderStory(){
+  $('storyCount').textContent=`${storyUrls.length}/12`;
+  $('storyGrid').innerHTML=storyUrls.map((u,i)=>`
+    <div class="refitem">
+      <span class="scene-badge">Scene ${i+1}</span>
+      <img src="${u}" alt="Storyboard ${i+1}">
+      <div class="ref-actions">
+        <button type="button" class="move" data-story-move="-1" data-index="${i}" ${i===0?'disabled':''} title="Alih ke kiri">←</button>
+        <button type="button" class="move" data-story-move="1" data-index="${i}" ${i===storyUrls.length-1?'disabled':''} title="Alih ke kanan">→</button>
+        <button type="button" data-story-del="${i}" title="Padam">✕</button>
+      </div>
+    </div>`).join('');
+}
+$('storyGrid').addEventListener('click',e=>{
+  const mv=e.target.closest('[data-story-move]');
+  if(mv){
+    const i=+mv.dataset.index,dir=+mv.dataset.storyMove,j=i+dir;
+    if(j>=0 && j<storyUrls.length){
+      [storyUrls[i],storyUrls[j]]=[storyUrls[j],storyUrls[i]];
+      renderStory();
+    }
+    return;
+  }
+  const dl=e.target.closest('[data-story-del]');
+  if(dl){
+    const i=+dl.dataset.storyDel;
+    URL.revokeObjectURL(storyUrls[i]);
+    storyUrls.splice(i,1);renderStory();
+  }
+});
+$('generateStory').onclick=()=>{
+  if(!storyUrls.length){showToast('Sila muat naik gambar storyboard dahulu.');return}
+  const lines=storyUrls.map((_,i)=>`Scene ${i+1}: ${storyBeats[i]||'Visual sokongan'}\nGunakan gambar rujukan ini; kekalkan produk dan penampilan asal. Susun transisi natural dalam video 9:16.`);
+  lastStoryText=lines.join('\n\n');
+  $('storyOutput').innerHTML=storyUrls.map((_,i)=>`
+    <div class="story-card">
+      <b>Scene ${i+1}: ${esc(storyBeats[i]||'Visual sokongan')}</b><br>
+      Gunakan gambar rujukan ini; kekalkan produk dan penampilan asal. Susun transisi natural dalam video 9:16.
+    </div>`).join('');
+  showToast('Teks storyboard dijana ✓');
+};
+$('copyStory').onclick=async()=>{
+  if(!lastStoryText){showToast('Jana teks storyboard dahulu.');return}
+  if(await copyText(lastStoryText))showToast('Teks storyboard disalin ✓');
+};
+$('clearStory').onclick=()=>{
+  if(!storyUrls.length && !$('storyOutput').innerHTML)return;
+  storyUrls.forEach(URL.revokeObjectURL);
+  storyUrls=[];lastStoryText='';
+  renderStory();$('storyOutput').innerHTML='';
+  showToast('Storyboard dikosongkan.');
+};
+$('downloadStory').onclick=async()=>{
+  if(!storyUrls.length){showToast('Pilih gambar storyboard dahulu.');return}
+  const cols=3,cellW=380,cellH=690,pad=24;
+  const rows=Math.ceil(storyUrls.length/cols);
+  const c=document.createElement('canvas'),ctx=c.getContext('2d');
+  c.width=cols*cellW+pad*(cols+1);
+  c.height=rows*cellH+pad*(rows+1)+70;
+  ctx.fillStyle='#f7f2f9';ctx.fillRect(0,0,c.width,c.height);
+  ctx.fillStyle='#241a32';ctx.font='800 32px system-ui';
+  ctx.fillText('AI.ANIS · STORYBOARD 9:16',pad,50);
+
+  for(let i=0;i<storyUrls.length;i++){
+    const im=await loadImg(storyUrls[i]);
+    const col=i%cols,row=Math.floor(i/cols);
+    const x=pad+col*(cellW+pad),y=75+pad+row*(cellH+pad);
+    const imgH=610;
+    ctx.save();
+    drawRoundRect(ctx,x,y,cellW,imgH,18);ctx.clip();
+    const s=Math.max(cellW/im.width,imgH/im.height);
+    const dw=im.width*s,dh=im.height*s;
+    ctx.drawImage(im,x+(cellW-dw)/2,y+(imgH-dh)/2,dw,dh);
+    ctx.restore();
+    ctx.fillStyle='#6e4b87';ctx.font='800 22px system-ui';
+    ctx.fillText(`SCENE ${i+1}`,x+4,y+imgH+32);
+    ctx.fillStyle='#5f536b';ctx.font='600 16px system-ui';
+    ctx.fillText((storyBeats[i]||'Visual sokongan').slice(0,34),x+4,y+imgH+56);
+  }
+  const a=document.createElement('a');
+  a.download='AiAnis-Storyboard.png';a.href=c.toDataURL('image/png');a.click();
+  showToast('Storyboard PNG dimuat turun ✓');
+};
+function loadImg(src){return new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=src})}
+
+/* COPY HELPER */
+async function copyText(text){
+  if(!text||!text.trim()){showToast('Tiada teks untuk disalin. Jana prompt dahulu.');return false}
+  try{
+    if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text);return true}
+  }catch(_){}
+  const area=document.createElement('textarea');
+  area.value=text;area.setAttribute('readonly','');
+  area.style.position='fixed';area.style.opacity='0';
+  document.body.appendChild(area);area.select();area.setSelectionRange(0,area.value.length);
+  let ok=false;try{ok=document.execCommand('copy')}catch(_){}
+  area.remove();
+  if(!ok)showToast('Sila tekan lama teks untuk menyalin.');
+  return ok;
+}
+document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{
+  const key=b.dataset.copy;
+  let t='';
+  if(key==='allvideo')t=[$('videoPrompt').textContent,$('videoScript').textContent,$('doodle').textContent].filter(Boolean).join('\n\n');
+  else if(key==='imageprompt')t=$('imagePrompt').textContent;
+  else if($(key))t=$(key).textContent;
+  if(await copyText(t)){
+    const old=b.textContent;b.textContent='Disalin ✓';
+    showToast('Teks disalin ✓');
+    setTimeout(()=>b.textContent=old,1500);
+  }
+});
+
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+</script>
+</body>
+</html>
