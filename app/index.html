@@ -8,6 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <title>Ai.Anis — AI Content Studio</title>
+<script src="https://js.puter.com/v2/" defer></script>
 <style>
 :root{
   --ink:#23182e;
@@ -201,37 +202,43 @@ h3{font-size:14px;margin:16px 0 8px;color:#3b2550;display:flex;justify-content:s
 <section class="panel active" id="image">
   <div class="card">
     <h2>🖼️ Prompt & Penjana Gambar AI</h2>
-    <p class="sub">Jana prompt terperinci dan hasilkan gambar AI terus secara percuma tanpa server.</p>
-    <div class="field"><label>Produk / subjek</label><input id="imageProduct" placeholder="Contoh: Ayu Blouse warna dusty pink"></div>
+    <p class="sub">Jana prompt Bahasa Inggeris yang tepat supaya AI hasilkan gambar produk dan model dengan betul.</p>
+    <div class="field"><label>Produk / subjek</label><input id="imageProduct" placeholder="Contoh: Dusty pink V-neck long sleeve blouse"></div>
     <div class="grid">
       <div class="field"><label>Jenis gambar</label>
         <select id="imageType">
-          <option>Fashion model product shot</option>
-          <option>Product close-up</option>
-          <option>Flatlay aesthetic</option>
-          <option>Studio commercial photography</option>
-          <option>UGC lifestyle scene</option>
-          <option>Thumbnail TikTok</option>
+          <option value="Fashion model product shot">Fashion model product shot</option>
+          <option value="Product close-up photography">Product close-up</option>
+          <option value="Aesthetic flatlay photography">Flatlay aesthetic</option>
+          <option value="Studio commercial photography">Studio commercial photography</option>
+          <option value="UGC lifestyle scene">UGC lifestyle scene</option>
+          <option value="TikTok vertical promotional photo">Thumbnail TikTok</option>
         </select>
       </div>
       <div class="field"><label>Siapa yang menggayakan / memegang produk?</label>
         <select id="imageModel">
-          <option>Perempuan Melayu dewasa memakai tudung bawal premium dan pakaian sopan</option>
-          <option>Perempuan Melayu dewasa memakai tudung shawl premium dan pakaian sopan</option>
-          <option>Perempuan Melayu dewasa tanpa tudung, gaya kemas dan sopan</option>
-          <option>Wanita Melayu matang memakai tudung bawal</option>
-          <option>Lelaki Melayu dewasa, penampilan kemas dan smart casual</option>
-          <option>Model wanita dewasa pelbagai rupa, berpakaian sopan</option>
-          <option>Tangan wanita sahaja, tanpa paparkan wajah</option>
-          <option>Tiada model — produk sahaja</option>
+          <option value="adult Malaysian Malay woman wearing a neat premium bawal square hijab and modest outfit">Perempuan Melayu dewasa memakai tudung bawal premium dan pakaian sopan</option>
+          <option value="adult Malaysian Malay woman wearing a neat premium chiffon shawl hijab and modest outfit">Perempuan Melayu dewasa memakai tudung shawl premium dan pakaian sopan</option>
+          <option value="adult Malaysian Malay woman without hijab, neat hair, modest stylish outfit">Perempuan Melayu dewasa tanpa tudung, gaya kemas dan sopan</option>
+          <option value="mature Malaysian Malay woman wearing a neat bawal hijab and modest attire">Wanita Melayu matang memakai tudung bawal</option>
+          <option value="adult Malaysian Malay man in smart casual modest attire">Lelaki Melayu dewasa, penampilan kemas dan smart casual</option>
+          <option value="adult female fashion model in modest elegant attire">Model wanita dewasa pelbagai rupa, berpakaian sopan</option>
+          <option value="close-up of a woman's hands gracefully holding the product, no face shown">Tangan wanita sahaja, tanpa paparkan wajah</option>
+          <option value="product only on a clean aesthetic display, no human model">Tiada model — produk sahaja</option>
         </select>
       </div>
       <div class="field"><label>Nisbah</label>
         <select id="ratio">
-          <option>9:16</option>
-          <option>3:4</option>
-          <option>1:1</option>
-          <option>16:9</option>
+          <option value="9:16">9:16</option>
+          <option value="3:4">3:4</option>
+          <option value="1:1">1:1</option>
+          <option value="16:9">16:9</option>
+        </select>
+      </div>
+      <div class="field"><label>Enjin Penjana AI (Percuma)</label>
+        <select id="aiEngine">
+          <option value="horde">AI Horde (Terus Jana · Tanpa Log Masuk)</option>
+          <option value="puter">Puter HD · FLUX / Gemini (Log Masuk Percuma Sekali)</option>
         </select>
       </div>
     </div>
@@ -241,7 +248,7 @@ h3{font-size:14px;margin:16px 0 8px;color:#3b2550;display:flex;justify-content:s
       <div class="refbar"><small id="imageRefCount" class="hint">0/12 gambar</small><button type="button" id="clearImageRefs">Padam semua</button></div>
       <div id="imageRefPreview" class="previewgrid"></div>
     </div>
-    <div class="field"><label>Butiran tambahan</label><textarea id="imageNotes" placeholder="Contoh: Latar studio mewah, pencahayaan lembut, warna tepat seperti produk."></textarea></div>
+    <div class="field"><label>Butiran tambahan</label><textarea id="imageNotes" placeholder="Contoh: Luxury bright studio background, soft daylight, crisp fabric texture."></textarea></div>
     <div class="btnrow">
       <button class="btn" id="makeImagePrompt">✨ Jana Prompt Gambar</button>
       <button class="btn alt" id="refreshImagePrompt">↻ Prompt Baru</button>
@@ -258,10 +265,10 @@ h3{font-size:14px;margin:16px 0 8px;color:#3b2550;display:flex;justify-content:s
     <div class="btnrow">
       <button class="btn line" id="sendToVisual">Guna untuk Thumbnail →</button>
     </div>
-    <p class="hint" id="imageGenStatus">Mod Percuma aktif ✓ Tekan Generate Gambar AI untuk hasilkan imej terus.</p>
+    <p class="hint" id="imageGenStatus">Mod Percuma aktif ✓ Pilih enjin AI di atas dan tekan Generate Gambar AI.</p>
     <div id="generatedImageWrap" style="display:none;margin-top:14px">
       <img id="generatedImage" alt="Gambar AI yang dijana" style="width:100%;border-radius:16px;display:block;box-shadow:0 10px 26px rgba(48,25,70,0.14)">
-      <small class="hint">Imej AI berjaya dijana. Anda boleh muat turun atau terus tekan "Guna untuk Thumbnail".</small>
+      <small class="hint">Imej AI berjaya dijana. Anda boleh muat turun PNG atau terus tekan "Guna untuk Thumbnail".</small>
     </div>
   </div>
 </section>
@@ -477,50 +484,101 @@ $('savedIdeas').onclick=async e=>{
 };
 renderSaved();
 
+// Prompt Gambar dalam Bahasa Inggeris yang tepat supaya AI faham 100%
 function genImage(){
-  const p=$('imageProduct').value.trim()||product(),type=$('imageType').value,ratio=$('ratio').value,notes=$('imageNotes').value.trim(),model=$('imageModel').value;
-  const modelLine=model==='Tiada model — produk sahaja'?'Paparkan produk sahaja tanpa manusia.':`Model: ${model}, pose semula jadi, produk dipamerkan dengan jelas.`;
+  const p=$('imageProduct').value.trim()||'stylish modest blouse',type=$('imageType').value,ratio=$('ratio').value,notes=$('imageNotes').value.trim(),modelDesc=$('imageModel').value;
+  const subjectPart=modelDesc.startsWith('product only')
+    ?`${type} of ${p}, ${modelDesc}.`
+    :`${type} featuring an ${modelDesc}, wearing and showcasing ${p}, natural confident pose, clear focus on the clothing/product.`;
   const prompts=[
-    `Commercial photography ${type} of ${p}. ${modelLine} Aspect ratio ${ratio}, ultra-detailed, soft natural studio lighting, luxury aesthetic, clean background, sharp focus on product. ${notes} No watermark, no random text.`,
-    `Premium editorial ${type}, subject ${p}, ratio ${ratio}. ${modelLine} Crisp texture, accurate colors, soft shadows, modern feminine aesthetic. ${notes} High resolution, no watermark.`
+    `Photorealistic commercial fashion photography, ${subjectPart} Soft natural studio lighting, clean minimalist luxury background, sharp fabric texture, accurate garment details, ${ratio} composition. ${notes} High resolution, 8k, no watermark, no text.`,
+    `Editorial e-commerce ${subjectPart} Bright soft daylight, modern clean interior backdrop, realistic skin texture, crisp product focus, ${ratio} framing. ${notes} Professional photography, no watermark, no text.`
   ];
   $('imagePrompt').textContent=prompts[Math.floor(Math.random()*prompts.length)];
 }
 $('makeImagePrompt').onclick=genImage;
 $('refreshImagePrompt').onclick=genImage;
 
-let generatedImageUrl='',generatedBlobUrl='';
-const ratioSizes={'9:16':[768,1344],'3:4':[768,1024],'1:1':[1024,1024],'16:9':[1344,768]};
+let generatedDataUrl='';
+const hordeDims={'9:16':[384,576],'3:4':[448,576],'1:1':[512,512],'16:9':[576,320]};
+
+function imageToPngDataUrl(img){
+  const c=document.createElement('canvas');
+  c.width=img.naturalWidth||img.width;
+  c.height=img.naturalHeight||img.height;
+  c.getContext('2d').drawImage(img,0,0);
+  return c.toDataURL('image/png');
+}
+
+async function generateViaHorde(prompt,ratio,status){
+  const [width,height]=hordeDims[ratio]||[384,576];
+  status.textContent='Menghantar permintaan ke AI Horde (tanpa log masuk)…';
+  const res=await fetch('https://aihorde.net/api/v2/generate/async',{
+    method:'POST',
+    headers:{'Content-Type':'application/json','apikey':'0000000000','Client-Agent':'AiAnis:2.0:anisai94'},
+    body:JSON.stringify({
+      prompt:prompt+' ### ugly, blurry, deformed, extra limbs, watermark, text, cartoon, pixel art',
+      params:{width,height,steps:24,sampler_name:'k_euler_a',cfg_scale:7,n:1},
+      r2:true,
+      nsfw:false
+    })
+  });
+  const data=await res.json();
+  if(!res.ok||!data.id)throw new Error(data.message||'Gagal menghubungi AI Horde.');
+  const id=data.id;
+  for(let attempt=0;attempt<45;attempt++){
+    await new Promise(r=>setTimeout(r,3000));
+    const chkRes=await fetch('https://aihorde.net/api/v2/generate/check/'+id,{headers:{'Client-Agent':'AiAnis:2.0:anisai94'}});
+    const chk=await chkRes.json();
+    if(chk.done){
+      const stRes=await fetch('https://aihorde.net/api/v2/generate/status/'+id,{headers:{'Client-Agent':'AiAnis:2.0:anisai94'}});
+      const st=await stRes.json();
+      const imgUrl=st.generations?.[0]?.img;
+      if(!imgUrl)throw new Error('Imej tidak diterima daripada AI Horde.');
+      return imgUrl;
+    }
+    const wait=chk.wait_time?`anggaran ~${chk.wait_time}s`:'dalam barisan';
+    status.textContent=`Sedang menjana gambar AI (${wait})… sila tunggu sebentar.`;
+  }
+  throw new Error('Masa menunggu tamat. Cuba lagi atau tukar ke enjin Puter HD.');
+}
+
+async function generateViaPuter(prompt,ratio,status){
+  if(typeof puter==='undefined'||!puter.ai?.txt2img)throw new Error('Puter HD belum sedia. Sila refresh halaman.');
+  status.textContent='Menjana gambar HD melalui Puter AI (log masuk percuma jika diminta)…';
+  const imgEl=await puter.ai.txt2img(prompt,{model:'black-forest-labs/flux-2-pro',ratio});
+  return imgEl.src;
+}
 
 $('generateImageAI').onclick=async()=>{
   const status=$('imageGenStatus'),btn=$('generateImageAI');
   if(!$('imagePrompt').textContent.trim())genImage();
   const finalPrompt=$('imagePrompt').textContent.trim();
-  const [w,h]=ratioSizes[$('ratio').value]||[768,1344];
-  const seed=Math.floor(Math.random()*999999);
-  const url=`https://image.pollinations.ai/prompt/${encodeURIComponent(finalPrompt)}?width=${w}&height=${h}&seed=${seed}&nologo=true`;
+  const ratio=$('ratio').value;
+  const engine=$('aiEngine').value;
 
   btn.disabled=true;btn.textContent='⏳ Sedang menjana...';
-  status.textContent='Menjana gambar AI secara percuma… sila tunggu 5–15 saat.';
-
   try{
-    const imgEl=$('generatedImage');
+    const src=engine==='puter'
+      ?await generateViaPuter(finalPrompt,ratio,status)
+      :await generateViaHorde(finalPrompt,ratio,status);
+
     await new Promise((resolve,reject)=>{
       const tmp=new Image();
       tmp.crossOrigin='anonymous';
       tmp.onload=()=>{
-        generatedImageUrl=url;
-        imgEl.src=url;
+        $('generatedImage').src=src;
+        try{generatedDataUrl=imageToPngDataUrl(tmp)}catch(_){generatedDataUrl=src}
         thumbImg=tmp;
         drawThumb();
         resolve();
       };
-      tmp.onerror=()=>reject(new Error('Gagal memuatkan imej daripada penjana percuma. Sila cuba tekan semula.'));
-      tmp.src=url;
+      tmp.onerror=()=>reject(new Error('Gagal memaparkan gambar yang dijana.'));
+      tmp.src=src;
     });
     $('generatedImageWrap').style.display='block';
     $('downloadGeneratedImage').disabled=false;
-    status.textContent=`Siap! Gambar AI (${$('ratio').value}) berjaya dijana secara percuma.`;
+    status.textContent=`Siap! Gambar AI (${ratio}) berjaya dijana.`;
   }catch(err){
     status.textContent='Tidak berjaya: '+err.message;
   }finally{
@@ -528,18 +586,12 @@ $('generateImageAI').onclick=async()=>{
   }
 };
 
-$('downloadGeneratedImage').onclick=async()=>{
-  if(!generatedImageUrl)return;
-  try{
-    const res=await fetch(generatedImageUrl);
-    const blob=await res.blob();
-    if(generatedBlobUrl)URL.revokeObjectURL(generatedBlobUrl);
-    generatedBlobUrl=URL.createObjectURL(blob);
-    const a=document.createElement('a');
-    a.href=generatedBlobUrl;a.download='AiAnis-Gambar-AI.png';a.click();
-  }catch(_){
-    window.open(generatedImageUrl,'_blank');
-  }
+$('downloadGeneratedImage').onclick=()=>{
+  if(!generatedDataUrl)return;
+  const a=document.createElement('a');
+  a.href=generatedDataUrl;
+  a.download='AiAnis-Gambar-AI.png';
+  a.click();
 };
 
 $('sendToVisual').onclick=()=>{
